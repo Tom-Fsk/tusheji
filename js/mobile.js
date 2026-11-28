@@ -37,7 +37,7 @@
     ed.render();
   }
 
-  /* 包一层 fit：窄屏下先按桌面逻辑适配，再按手机留白重算；旋转屏幕后也走同一逻辑 */
+  /* 包一层 fit：窄屏下先按桌面逻辑适配，再按手机留白重算；旋转/缩放屏幕后也走同一逻辑 */
   var tries = 0;
   function attachFit() {
     var ed = window.__editor;
@@ -60,7 +60,7 @@
       .replace('墙体 ', '墙 ')
       .replace('（外墙 ', '（外 ')
       .replace('房间 ', '房 ');
-    if (c !== t) el.textContent = c;   /* 改写一次后文本已相等，不会反复触发 */
+    if (c !== t) el.textContent = c;   // 改写一次后文本已相等，不会反复触发
   }
 
   /* ---------- 3. 触屏手势提示 ---------- */
@@ -79,9 +79,7 @@
     var count = document.getElementById('statusCount');
     if (count && window.MutationObserver) new MutationObserver(compactCount).observe(count, { childList: true, characterData: true, subtree: true });
     window.addEventListener('resize', function () { compactCount(); }, { passive: true });
-    window.addEventListener('orientationchange', function () {
-      setTimeout(function () { if (window.__editor) window.__editor.fit(); }, 260);
-    });
+    window.addEventListener('orientationchange', function () { setTimeout(function () { if (window.__editor) window.__editor.fit(); }, 260); });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
