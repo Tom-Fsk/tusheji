@@ -73,6 +73,14 @@
     $('statusCount').textContent = (fc > 1 ? (lv + 1) + 'F 本层 · ' : '') + '墙体 ' + w +
       '（外墙 ' + (ws.outer / 100).toFixed(1) + 'm） · 门窗 ' + o +
       ' · 房间 ' + r + ' · 家具 ' + f;
+    // 图签上带一句本层墙厚，跟图里「厚20」的小标对得上；一层里墙厚不一致时列出来
+    var tag = document.querySelector('#pane2d .pane-tag');
+    if (tag) {
+      var ths = {}, any = false;
+      s.walls.filter(on).forEach(function (it) { ths[Math.round(it.thickness || 20)] = 1; any = true; });
+      var list = Object.keys(ths).sort(function (a, b) { return a - b; });
+      tag.textContent = 'A-01 / 平面' + (any ? ' · 墙厚 ' + list.join('/') + 'cm' : '');
+    }
   }
 
   function renderInspector() {
